@@ -1,3 +1,23 @@
+// Функция, которая идет в интернет на биржу и забирает курс Биткоина
+function getBitcoinPrice() {
+    const priceSpan = document.getElementById('btc-price');
+    
+    // Делаем официальный запрос к открытому API биржи CoinGecko
+    fetch('https://coingecko.com')
+        .then(response => response.json())
+        .then(data => {
+            // Извлекаем цифру цены из ответа биржи
+            const price = data.bitcoin.usd;
+            // Вставляем её на нашу страницу и добавляем значок доллара
+            priceSpan.textContent = '$' + price.toLocaleString();
+        })
+        .catch(error => {
+            priceSpan.textContent = 'Error loading';
+            console.log(error);
+        });
+}
+// Запускаем эту функцию автоматически при каждой загрузке страницы
+getBitcoinPrice();
 // 1. Находим кнопку и текст на странице и сохраняем их в память компьютера
 const button = document.querySelector('.main-btn');
 const paragraph = document.querySelector('.card p');
